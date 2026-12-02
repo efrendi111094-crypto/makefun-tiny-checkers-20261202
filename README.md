@@ -22,7 +22,13 @@ about 65,000 nodes/second, roughly 2.5× the v1 engine.
 
 **Practice (local, trial-0, packed `main.py`):** 1,202 Elo (4W/17D/3L),
 replay matched byte for byte, 278 s of the 360 s clock. v1 scored 1,186 Elo
-on the same instance.
+on the same instance. Two things the trials taught: raising the budgets
+past 13k/20k/30k nodes made the engine hit the 360 s clock — the last games
+were lost on time and the run turned nondeterministic (replay mismatch), so
+the budgets are capped where the clock still has a comfortable margin; and
+the deeper search converts draws into wins against the depth-8 house
+engine (3W/6D/4L) while the depth-6 engine is beaten or drawn (3W/7D/0L in
+an earlier run).
 
 ## Run it
 
